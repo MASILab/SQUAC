@@ -1,0 +1,102 @@
+project_name: "synth_mri_decoder"
+run_name: ""
+notes: ""
+
+data:
+  dataset_path: ""
+  contrasts:
+    - "T1w"
+    - "T2w"
+    - "FLAIR"
+  reconstruct:
+    - "T1w"
+    - "T2w"
+    - "FLAIR"
+  orientations:
+    - "axial"
+    - "sagittal"
+    - "coronal"
+  normalization_method: "01"
+  quant_dataset_path: ""
+  quant_contrasts:
+    - "T1map"
+    - "T2starmap"
+    - "PDmap"
+  quant_scales:
+    - 5.0
+    - 0.2
+    - 1.0
+  quant_units:
+    - 1.0
+    - 1.0
+    - 0.01
+
+model:
+  generator:
+    name: "fusion"
+    options:
+      cond_ch: 14
+      base_ch: 16
+      num_lvs: 4
+      n_params: 3
+      n_heads: 4
+      out_ranges: [[0, 5], [0, 0.2], [0, 1.2]] 
+      upsample: "bilinear"
+  f_generator: 
+    name: "film_unet"
+    options:
+      in_ch: 3
+      out_ch: 1
+      conditional_ch: 14
+      num_lvs: 4
+      base_ch: 16
+      final_act: softplus
+      upsample: "bilinear"
+  discriminator:
+    name: "patch_classifier"
+    options:
+      in_ch: 3
+      n_layers: 3
+      num_filters: 64
+  image_discriminator:
+    name: "patch_classifier"
+    options:
+      in_ch: 1
+      n_layers: 3
+      num_filters: 64
+  theta_encoder:
+    theta_dim: 2
+    options:
+      base_ch: 16
+      num_lvs: 4
+  f_physics_residual: false
+  paired_slices: false
+
+training:
+  batch_size: 10
+  learning_rate: 0.0002
+  discriminator_learning_rate: 0.0002
+  num_epochs: 50
+  seed: 42
+  losses:
+    - "cross_recon_l1"
+    - "recon_l1"
+    - "adversarial"
+    - "adversarial_x"
+    - "cycle"
+    - "theta_cycle"
+  loss_weights:
+    - 1.0
+    - 1.0
+    - 0.1
+    - 0.1
+    - 1.0
+    - 0.01
+  optimizer: "adam"
+  output_dir: "."
+  device: "cuda:0"
+  validation_patience: 10
+  validate_every_n_batches: 1000
+  save_every_n_epochs: 1
+  wandb_mode: "online"
+  contrast_dropout: 0.0

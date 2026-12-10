@@ -1,0 +1,29 @@
+[project]
+name = "squac"
+version = "0.1.0"
+description = "Synthetic QUantitative imaging with Acquisition Conditioning (SQUAC) is a model for generating quantitative MRI parameters from conventional structural MRI."
+readme = "README.md"
+authors = [
+    { name = "saundersresearch", email = "adam.m.saunders@vanderbilt.edu" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib>=3.10.3",
+    "nibabel>=5.3.2",
+    "numpy<2",
+    "pandas>=2.2.3",
+    "pyyaml>=6.0.2",
+    "torch>=2.7",
+    "torchio>=1.2.1",
+    "torchvision>=0.22.0",
+    "tqdm>=4.67.1",
+    "wandb>=0.19.11",
+]
+
+[project.scripts]
+squac-train = "squac.cli.train:main"
+squac-inference = "squac.cli.inference:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
