@@ -1,5 +1,7 @@
 # SQUAC - Synthetic QUantitative imaging with Acquisition Conditioning
 
+<img width="1058" height="595" alt="github_graphic" src="https://github.com/user-attachments/assets/9378f9b2-8ec8-4e9f-a81d-ac278e887d58" />
+
 SQUAC is a model that estimates quantitative T1, T2*, and PD parameters from
 conventional structural MRI - without the need for pulse sequence parameters!
 
